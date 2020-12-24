@@ -33,4 +33,37 @@ GET /api/v1/trivia/{trivia_id}
 **steps**: describes all steps and how they interact with each other
 
 # Workflow Router
-In the example above, the workflow definition provides a list of all steps within a trivia and describes the navigation behavior between steps. Now, we must understand how to read it and use it in our application
+In the example above, the workflow definition provides a list of all steps within a trivia and describes the navigation behavior between steps. Now, we must understand how to read it and use it in our application.
+We are going to introduce the IWorkflowRouter interface and all its implementations will deal with the exact Workflow Step which it can handle.
+First, we will need a WorkflowStep type with the single property "type":
+```
+export default interface WorkflowStep {
+  type: string;
+};
+```
+The **type** property will identify the workflow step type - whether it's a TriviaQuestion, TriviaResult, or FeedbackQuestion, etc.
+
+The Trivia Question workflow step will extend the WorkflowStep interface with specific fields for the Trivia Questions:
+```
+export default class TriviaQuestionWorkflowStep implements WorkflowStep {
+  type: string;
+  end: boolean;
+  next: string | undefined;
+  questionId: string;
+}
+```
+Where:
+**questionId** - the Trivia Question ID
+
+**end** - indicates whether this question is the last one and once a user submits an answer the workflow terminates the trivia by redirecting a user to the List Trivia page
+
+**next** - the next Step ID within the Workflow Definition. Once a user submits an answer to the current question, the "next" property will force the Workflow Controller to process the next step within the workflow.
+
+## Workflow Router Implementation
+We are using the IWorkflowRouter interface, which describes common methods API for concrete implementations :
+```
+export default interface IWorkflowRouter {
+  route(step: WorkflowStep): void;
+}
+```
+
