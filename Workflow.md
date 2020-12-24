@@ -29,6 +29,7 @@ GET /api/v1/trivia/{trivia_id}
 ```
 
 **startAt** - indicates the first step of the workflow
+
 **steps**: describes all steps and how they interact with each other
 
 # Workflow Router
