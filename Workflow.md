@@ -147,3 +147,5 @@ export default class WorkflowController {
   };
 }
 ```
+
+![](https://github.com/ksenianishchenko/trivia-app/blob/main/wiki/assets/Workflow.png)
