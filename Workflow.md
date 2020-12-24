@@ -33,7 +33,7 @@ GET /api/v1/trivia/{trivia_id}
 **steps**: describes all steps and how they interact with each other
 
 # Workflow Router
-In the example above, the workflow definition provides a list of all steps within a trivia and describes the navigation behavior between steps. Now, we must understand how to read it and use it in our application.
+In the example above, the workflow definition provides a list of all steps within a trivia and describes the navigation behavior between steps. Now, we must understand how to read it and use it in our application to display or navigate to a certain step.
 We are going to introduce the IWorkflowRouter interface and all its implementations will deal with the exact Workflow Step which it can handle.
 First, we will need a WorkflowStep type with the single property "type":
 ```
@@ -64,7 +64,7 @@ Where:
 We are using the IWorkflowRouter interface, which describes common methods API for concrete implementations :
 ```
 export default interface IWorkflowRouter {
-  route(step: WorkflowStep): void;
+  routeTo(step: WorkflowStep): void;
 }
 ```
 
@@ -77,8 +77,69 @@ export default class TriviaQuestionWorkflowRouter implements IWorkflowRouter {
     }
 
     const triviaQuestionStep = step as TriviaQuestionWorkflowStep;
-    console.log(triviaQuestionStep.questionId);
+    console.log($`Routing to Trivia Question Component ${triviaQuestionStep.questionId}`);
     // here goes the URL navigation redirect to the Trivia Question Component
   }
+}
+```
+
+```
+export default class TriviaQuestionResultWorkflowRouter implements IWorkflowRouter {
+  route(step: WorkflowStep): void {
+    if (step.type !== "TriviaResults") {
+      return;
+    }
+
+    const triviaResultStep = step as TriviaResultWorkflowStep;
+    console.log(`Navigating to Trivia Questions Result component`);
+  }
+}
+```
+
+## Workflow Controller
+We can't just use these IWorkflowRouter implementations along. Somehow, we must store the current workflow definition, understand where we are currently and what to do on specific actions. For example, when to redirect a user to the question, or when to show the results. This is something that must be used in the same way as the Redux state
+
+```
+export default class WorkflowController {
+  private readonly _routers: Map<string, IWorkflowRouter>;
+  private _workflowDefinition: WorkflowDefinition;
+  private _currentStepId: string;
+
+  constructor() {
+    this._routers = new Map<string, IWorkflowRouter>([
+      ["TriviaQuestion", new TriviaQuestionWorkflowRouter()]
+    ]);
+  }
+
+  initialize(definition: WorkflowDefinition) {
+    this._workflowDefinition = definition;
+    this._currentStepId = definition.startAt;
+    this.onInitialized();
+  }
+
+  routeToCurrent() {
+    const currentStep = this._workflowDefinitions.steps.get(this._currentStepId);
+    if (!currentStep) {
+      return;
+    }
+
+    const router = this._routers.get(currentStep.type);
+    if (router) {
+      router.route(currentStep);
+    }
+  }
+  
+  afterSubmit() {
+    const currentStep = this._workflowDefinitions.steps.get(this._currentStepId);
+    if (currentStep) {
+      if (currentStep.next) {
+        this._currentStepId = currentStep.next;
+        this.routeToCurrent();
+      }
+      else if (currentStep.end) {
+        // Navigate to the home page for now
+      }
+    }
+  };
 }
 ```
