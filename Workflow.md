@@ -27,8 +27,9 @@ GET /api/v1/trivia/{trivia_id}
   }
 }
 ```
-*startAt* - indicates the first step of the workflow
-"steps": describes all steps and how they interact with each other
+
+**startAt** - indicates the first step of the workflow
+**steps**: describes all steps and how they interact with each other
 
 # Workflow Router
-In the example above, the workflow definition provides a list of all steps within a trivia and describes the navigation behavior between steps.
+In the example above, the workflow definition provides a list of all steps within a trivia and describes the navigation behavior between steps. Now, we must understand how to read it and use it in our application
