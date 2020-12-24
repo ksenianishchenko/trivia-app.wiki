@@ -53,6 +53,7 @@ export default class TriviaQuestionWorkflowStep implements WorkflowStep {
 }
 ```
 Where:
+
 **questionId** - the Trivia Question ID
 
 **end** - indicates whether this question is the last one and once a user submits an answer the workflow terminates the trivia by redirecting a user to the List Trivia page
@@ -67,3 +68,17 @@ export default interface IWorkflowRouter {
 }
 ```
 
+For the Workflow Step with the **type** property value of "TriviaQuestion" the corresponding Workflow Router will be:
+```
+export default class TriviaQuestionWorkflowRouter implements IWorkflowRouter {
+  route(step: WorkflowStep): void {
+    if (step.type !== "TriviaQuestion") {
+      return;
+    }
+
+    const triviaQuestionStep = step as TriviaQuestionWorkflowStep;
+    console.log(triviaQuestionStep.questionId);
+    // here goes the URL navigation redirect to the Trivia Question Component
+  }
+}
+```
