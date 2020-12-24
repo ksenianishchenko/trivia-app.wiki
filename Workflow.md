@@ -33,15 +33,15 @@ GET /api/v1/trivia/{trivia_id}
 **steps**: describes all steps and how they interact with each other
 
 # Workflow Router
-In the example above, the workflow definition provides a list of all steps within a trivia and describes the navigation behavior between steps. Now, we must understand how to read it and use it in our application to display or navigate to a certain step.
-We are going to introduce the IWorkflowRouter interface and all its implementations will deal with the exact Workflow Step which it can handle.
+In the example above, the workflow definition provides a list of all steps within a trivia and describes the navigation behavior between steps. Now, we must understand how to read it and use it to display or navigate to a certain step.
+We will introduce the IWorkflowRouter interface, and all its implementations will deal with the exact Workflow Step which it can handle.
 First, we will need a WorkflowStep type with the single property "type":
 ```
 export default interface WorkflowStep {
   type: string;
 };
 ```
-The **type** property will identify the workflow step type - whether it's a TriviaQuestion, TriviaResult, or FeedbackQuestion, etc.
+The **type** property will identify the workflow step type - whether it's a TriviaQuestion, TriviaResult, FeedbackQuestion, etc.
 
 The Trivia Question workflow step will extend the WorkflowStep interface with specific fields for the Trivia Questions:
 ```
@@ -56,7 +56,7 @@ Where:
 
 **questionId** - the Trivia Question ID
 
-**end** - indicates whether this question is the last one and once a user submits an answer the workflow terminates the trivia by redirecting a user to the List Trivia page
+**end** - indicates whether this question is the last one, and once a user submits an answer, the workflow terminates the trivia by redirecting a user to the List Trivia page
 
 **next** - the next Step ID within the Workflow Definition. Once a user submits an answer to the current question, the "next" property will force the Workflow Controller to process the next step within the workflow.
 
@@ -97,7 +97,7 @@ export default class TriviaQuestionResultWorkflowRouter implements IWorkflowRout
 ```
 
 ## Workflow Controller
-We can't just use these IWorkflowRouter implementations along. Somehow, we must store the current workflow definition, understand where we are currently and what to do on specific actions. For example, when to redirect a user to the question, or when to show the results. This is something that must be used in the same way as the Redux state
+We can't just use these IWorkflowRouter implementations alone. Somehow, we must store the current workflow definition, understand where we are currently, and do specific actions. For example, when to redirect a user to the question or when to show the results. This is something that must be used in the same way as the Redux state.
 
 ```
 export default class WorkflowController {
