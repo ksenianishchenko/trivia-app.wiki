@@ -114,11 +114,15 @@ export default class WorkflowController {
   initialize(definition: WorkflowDefinition) {
     this._workflowDefinition = definition;
     this._currentStepId = definition.startAt;
-    this.onInitialized();
+    this.routeToCurrent();
   }
 
   routeToCurrent() {
-    const currentStep = this._workflowDefinitions.steps.get(this._currentStepId);
+    if (!this._workflowDefinition) {
+      throw Error("No workflow definition was initialized");
+    }
+
+    const currentStep = this._workflowDefinition.steps.get(this._currentStepId);
     if (!currentStep) {
       return;
     }
@@ -130,7 +134,7 @@ export default class WorkflowController {
   }
   
   afterSubmit() {
-    const currentStep = this._workflowDefinitions.steps.get(this._currentStepId);
+    const currentStep = this._workflowDefinition.steps.get(this._currentStepId);
     if (currentStep) {
       if (currentStep.next) {
         this._currentStepId = currentStep.next;
