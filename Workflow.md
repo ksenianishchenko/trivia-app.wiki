@@ -110,7 +110,7 @@ export default class WorkflowController {
   }
 
   addRouter(workflowRouter: IWorkflowRouter) {
-    this._routers.set(workflowRouter.type, workflowRouter);
+    this._routers.set(workflowRouter.getType(), workflowRouter);
   }
 
   initialize(definition: WorkflowDefinition) {
