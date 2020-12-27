@@ -114,7 +114,6 @@ export default class WorkflowController {
   initialize(definition: WorkflowDefinition) {
     this._workflowDefinition = definition;
     this._currentStepId = definition.startAt;
-    this.routeToCurrent();
   }
 
   routeToCurrent() {
