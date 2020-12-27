@@ -106,9 +106,11 @@ export default class WorkflowController {
   private _currentStepId: string;
 
   constructor() {
-    this._routers = new Map<string, IWorkflowRouter>([
-      ["TriviaQuestion", new TriviaQuestionWorkflowRouter()]
-    ]);
+    this._routers = new Map<string, IWorkflowRouter>();
+  }
+
+  addRouter(workflowRouter: IWorkflowRouter) {
+    this._routers.set(workflowRouter.type, workflowRouter);
   }
 
   initialize(definition: WorkflowDefinition) {
